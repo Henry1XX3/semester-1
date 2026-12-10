@@ -11,7 +11,10 @@ def list_drivers(conn):
 
     Shows each driver's ID, name, vehicle and phone number, sorted by name.
     """
-    print("Not written yet.")
+    query = "SELECT name FROM drivers ORDER BY name"
+    results = conn.execute(query,)
+    for row in results:
+        print(f"name: {row[0]}")
 
 
 def driver_workload(conn):
