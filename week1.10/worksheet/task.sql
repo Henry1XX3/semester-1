@@ -1,5 +1,22 @@
+-- SQLite
 -- W1
+SELECT m.membership,
+ROUND(SUM(t.cost), 2) AS total_cost, COUNT(t.trip_id) AS total_trips
+FROM members m
+JOIN trips t ON m.member_id = t.member_id
+WHERE m.membership = 'annual';
 
+SELECT m.membership,
+ROUND(SUM(t.cost), 2) AS total_cost, COUNT(t.trip_id) AS total_trips
+FROM members m
+JOIN trips t ON m.member_id = t.member_id
+WHERE m.membership = 'pay_as_you_go';
+
+SELECT m.membership,
+ROUND(SUM(t.cost), 2) AS total_cost, COUNT(t.trip_id) AS total_trips
+FROM members m
+JOIN trips t ON m.member_id = t.member_id
+WHERE m.membership = 'student';
 -- W2
 
 -- W3
