@@ -33,11 +33,11 @@ HAVING COUNT(*) > 5
 ORDER BY COUNT(*) DESC, s.name ASC;
 
 -- W5
-SELECT m.last_name, COUNT(*) AS total_trips
+SELECT m.last_name, SUM(t.cost)
 FROM members m
 JOIN trips t ON m.member_id = t.member_id
 JOIN bikes b ON t.bike_id = b.bike_id
 WHERE b.bike_type = 'electric'
 GROUP BY m.last_name
 HAVING SUM(t.cost) > 50
-ORDER BY total_trips DESC;
+ORDER BY COUNT(*) DESC;
