@@ -4,7 +4,8 @@ SELECT m.membership,
 COUNT(t.trip_id) AS total_trips, ROUND(SUM(t.cost), 2) AS total_cost
 FROM members m
 JOIN trips t ON m.member_id = t.member_id
-GROUP BY m.membership;
+GROUP BY m.membership
+ORDER BY total_trips DESC;
 -- W2
 SELECT m.first_name, m.last_name,
 COUNT(t.trip_id) AS total_trips
@@ -32,7 +33,7 @@ HAVING COUNT(*) > 5
 ORDER BY COUNT(*) DESC, s.name ASC;
 
 -- W5
-SELECT m.last_name, COUNT(CASE WHEN b.bike_type = 'electric' THEN t.trip_id END) AS total_trips
+SELECT m.last_name, COUNT(*) AS total_trips
 FROM members m
 JOIN trips t ON m.member_id = t.member_id
 JOIN bikes b ON t.bike_id = b.bike_id
