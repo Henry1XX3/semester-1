@@ -20,5 +20,9 @@ JOIN trips t ON m.member_id = t.member_id
 GROUP BY t.trip_id, m.last_name, t.start_station, t.duration_mins
 HAVING t.duration_mins > 60;
 -- W4
-
+SELECT s.name, COUNT(t.trip_id) AS total_trips
+FROM stations s
+JOIN trips t ON s.station_id = t.start_station
+GROUP BY s.name
+HAVING t.start_time LIKE '2026-11%' AND total_trips > 5;
 -- W5
