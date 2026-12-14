@@ -18,7 +18,12 @@ FROM members m
 JOIN trips t ON m.member_id = t.member_id
 WHERE m.membership = 'student';
 -- W2
-
+SELECT m.first_name, m.last_name,
+COUNT(t.trip_id) AS total_trips
+FROM members m
+JOIN trips t ON m.member_id = t.member_id
+GROUP BY m.first_name, m.last_name
+HAVING total_trips > 10;
 -- W3
 
 -- W4
