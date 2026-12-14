@@ -26,3 +26,10 @@ JOIN trips t ON s.station_id = t.start_station
 GROUP BY s.name
 HAVING t.start_time LIKE '2026-11%' AND total_trips > 5;
 -- W5
+SELECT m.last_name, COUNT(t.trip_id) AS total_trips
+FROM members m
+JOIN trips t ON m.member_id = t.member_id
+JOIN bikes b ON t.bike_id = b.bike_id
+GROUP BY m.last_name
+HAVING b.bike_type = 'electric' AND SUM(t.cost) > 50
+ORDER BY total_trips DESC;
